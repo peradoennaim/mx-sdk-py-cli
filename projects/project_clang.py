@@ -14,7 +14,7 @@ class ProjectClang(Project):
         super().__init__(directory)
 
     def perform_build(self):
-        self.build_configuration = BuildConfiguration(self, self.debug)
+        self.build_configuration = ClangBuildConfiguration(self, self.debug)
         self.unit = self.find_file("*.c")
         self.file_ll = self.unit.with_suffix(".ll")
         self.file_o = self.unit.with_suffix(".o")
@@ -84,7 +84,7 @@ class ProjectClang(Project):
         return ["llvm"]
 
 
-class BuildConfiguration:
+class ClangBuildConfiguration:
     def __init__(self, project, debug):
         self.project = project
         self.debug = debug
